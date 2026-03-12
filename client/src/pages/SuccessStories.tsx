@@ -1,50 +1,9 @@
 import { Award, Globe, Users } from "lucide-react";
+import { useSiteContent } from "@/contexts/SiteContentContext";
 
 export default function SuccessStories() {
-  const stories = [
-    {
-      name: "Apurbo Bhattacharjee",
-      university: "Learn Key Institute",
-      country: "Malta",
-      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop",
-      quote: "Study Hub BD helped me achieve my dream of studying abroad. Their guidance was invaluable!",
-    },
-    {
-      name: "Lotifur Rahman",
-      university: "Learn Key Institute",
-      country: "Malta",
-      image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop",
-      quote: "The IELTS training was comprehensive and the visa support was seamless. Highly recommended!",
-    },
-    {
-      name: "Md. Farhad Hossain",
-      university: "Masha University",
-      country: "Malaysia",
-      image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=400&fit=crop",
-      quote: "From admission to visa, Study Hub BD handled everything professionally. I'm grateful!",
-    },
-    {
-      name: "Nazmul Hossen",
-      university: "Cheboksary Medical University",
-      country: "Russia",
-      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop",
-      quote: "The team's expertise in medical university admissions was exceptional. Thank you!",
-    },
-    {
-      name: "Foridul Islam",
-      university: "Cheboksary Medical University",
-      country: "Russia",
-      image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop",
-      quote: "Best decision to choose Study Hub BD. They made my journey smooth and stress-free.",
-    },
-    {
-      name: "Musfiqur Khan Siam",
-      university: "Cheboksary Medical University",
-      country: "Russia",
-      image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=400&fit=crop",
-      quote: "Excellent support throughout the entire process. Highly professional team!",
-    },
-  ];
+  const { content } = useSiteContent();
+  const stories = content.successStories.stories;
 
   const stats = [
     { icon: Users, number: "500+", label: "Students Placed" },
@@ -59,10 +18,10 @@ export default function SuccessStories() {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="text-5xl md:text-6xl font-bold text-black mb-6">
-              Success <span className="text-golden">Stories</span>
+              {content.successStories.heroTitle} <span className="text-golden">{content.successStories.heroHighlight}</span>
             </h1>
             <p className="text-xl text-gray leading-relaxed">
-              Meet the students who achieved their dreams with Study Hub BD's expert guidance and support
+              {content.successStories.heroDescription}
             </p>
           </div>
         </div>
@@ -180,7 +139,7 @@ export default function SuccessStories() {
             Join hundreds of students who have achieved their dreams. Your success story starts here!
           </p>
           <a
-            href="https://forms.gle/c32cDmiLdKGFvjxE6"
+            href={content.global.registerUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block px-8 py-4 bg-black text-golden font-bold rounded-lg hover:bg-opacity-90 transition-all"

@@ -1,28 +1,31 @@
 import { Link } from "wouter";
 import { Mail, Phone, MapPin, Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
+import { useSiteContent } from "@/contexts/SiteContentContext";
 
 export default function Footer() {
+  const { content } = useSiteContent();
+
   return (
     <footer className="bg-gradient-to-b from-golden to-dark-golden text-black py-12">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Company Info */}
           <div>
-            <h3 className="text-black font-bold text-lg mb-4">Study Hub BD</h3>
+            <h3 className="text-black font-bold text-lg mb-4">{content.global.siteName}</h3>
             <p className="text-black text-sm mb-4 opacity-90">
-              Your trusted partner for international education and language learning.
+              {content.footer.companyDescription}
             </p>
             <div className="flex gap-4">
-              <a href="#" className="text-black hover:opacity-70 transition-opacity">
+              <a href={content.footer.socialLinks.facebook} className="text-black hover:opacity-70 transition-opacity" target="_blank" rel="noopener noreferrer">
                 <Facebook size={20} />
               </a>
-              <a href="#" className="text-black hover:opacity-70 transition-opacity">
+              <a href={content.footer.socialLinks.instagram} className="text-black hover:opacity-70 transition-opacity" target="_blank" rel="noopener noreferrer">
                 <Instagram size={20} />
               </a>
-              <a href="#" className="text-black hover:opacity-70 transition-opacity">
+              <a href={content.footer.socialLinks.linkedin} className="text-black hover:opacity-70 transition-opacity" target="_blank" rel="noopener noreferrer">
                 <Linkedin size={20} />
               </a>
-              <a href="#" className="text-black hover:opacity-70 transition-opacity">
+              <a href={content.footer.socialLinks.youtube} className="text-black hover:opacity-70 transition-opacity" target="_blank" rel="noopener noreferrer">
                 <Youtube size={20} />
               </a>
             </div>
@@ -45,7 +48,7 @@ export default function Footer() {
             <ul className="space-y-2 text-sm">
               <li><Link href="/ielts" className="text-black hover:opacity-70 transition-opacity">IELTS Training</Link></li>
               <li><Link href="/japanese" className="text-black hover:opacity-70 transition-opacity">Japanese Language</Link></li>
-              <li><a href="https://forms.gle/c32cDmiLdKGFvjxE6" target="_blank" rel="noopener noreferrer" className="text-black hover:opacity-70 transition-opacity">Register</a></li>
+              <li><a href={content.global.registerUrl} target="_blank" rel="noopener noreferrer" className="text-black hover:opacity-70 transition-opacity">Register</a></li>
               <li><Link href="/contact" className="text-black hover:opacity-70 transition-opacity">Contact</Link></li>
             </ul>
           </div>
@@ -56,18 +59,19 @@ export default function Footer() {
             <div className="space-y-3 text-sm">
               <div className="flex gap-3">
                 <MapPin size={18} className="text-black flex-shrink-0 mt-0.5" />
-                <p className="text-black opacity-90">GIIT Building, Mymensingh Road, Kumudini College Gate, Tangail</p>
+                <p className="text-black opacity-90">{content.footer.contact.address}</p>
               </div>
               <div className="flex gap-3">
                 <Phone size={18} className="text-black flex-shrink-0" />
                 <div className="text-black opacity-90">
-                  <p>01623-935872</p>
-                  <p>01613-160021</p>
+                  {content.footer.contact.phones.map((phone) => (
+                    <p key={phone}>{phone}</p>
+                  ))}
                 </div>
               </div>
               <div className="flex gap-3">
                 <Mail size={18} className="text-black flex-shrink-0" />
-                <p className="text-black opacity-90">studyhubbd2023@gmail.com</p>
+                <p className="text-black opacity-90">{content.footer.contact.email}</p>
               </div>
             </div>
           </div>
@@ -76,10 +80,10 @@ export default function Footer() {
         {/* Divider */}
         <div className="border-t-2 border-black border-opacity-20 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center text-sm text-black opacity-80">
-            <p>&copy; 2024 Study Hub BD. All rights reserved.</p>
+            <p>{content.footer.copyright}</p>
             <div className="flex gap-6 mt-4 md:mt-0">
-              <a href="#" className="hover:opacity-100 transition-opacity">Privacy Policy</a>
-              <a href="#" className="hover:opacity-100 transition-opacity">Terms of Service</a>
+              <a href={content.footer.policyLinks.privacy} className="hover:opacity-100 transition-opacity">Privacy Policy</a>
+              <a href={content.footer.policyLinks.terms} className="hover:opacity-100 transition-opacity">Terms of Service</a>
             </div>
           </div>
         </div>

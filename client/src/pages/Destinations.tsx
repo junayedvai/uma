@@ -1,81 +1,11 @@
 import { useState } from "react";
 import { ChevronDown, Globe, Users, Award } from "lucide-react";
+import { useSiteContent } from "@/contexts/SiteContentContext";
 
 export default function Destinations() {
   const [expandedCountry, setExpandedCountry] = useState<string | null>(null);
-
-  const countries = [
-    {
-      name: "Australia",
-      flag: "🇦🇺",
-      shortDescription: "World-class universities with excellent career opportunities",
-      fullDescription: "Australia offers a vibrant study environment with top-ranked universities, diverse culture, and excellent post-study work opportunities. Known for innovative education and high quality of life.",
-      highlights: ["Quality Education", "Post-Study Work Visa", "Diverse Culture"],
-    },
-    {
-      name: "Canada",
-      flag: "🇨🇦",
-      shortDescription: "Affordable education with strong immigration pathways",
-      fullDescription: "Canada is a top destination for international students with affordable tuition, excellent universities, and clear pathways to permanent residency. Safe, multicultural, and welcoming.",
-      highlights: ["Affordable Tuition", "PR Pathways", "Safe & Welcoming"],
-    },
-    {
-      name: "Italy",
-      flag: "🇮🇹",
-      shortDescription: "Rich culture and history with affordable education",
-      fullDescription: "Italy combines world-class education with rich cultural heritage. Experience Renaissance art, history, and cuisine while studying at prestigious universities.",
-      highlights: ["Cultural Heritage", "Affordable Programs", "Historic Cities"],
-    },
-    {
-      name: "Malta",
-      flag: "🇲🇹",
-      shortDescription: "Gateway to Europe with quality education",
-      fullDescription: "Malta offers quality education in a strategic Mediterranean location. Perfect for students seeking European education with a welcoming international community.",
-      highlights: ["European Gateway", "Quality Education", "Island Life"],
-    },
-    {
-      name: "South Korea",
-      flag: "🇰🇷",
-      shortDescription: "Advanced technology and innovative education system",
-      fullDescription: "South Korea is a hub for technology and innovation with cutting-edge universities. Experience modern education in a dynamic and fast-paced environment.",
-      highlights: ["Tech Innovation", "Modern Education", "Vibrant Culture"],
-    },
-    {
-      name: "UK",
-      flag: "🇬🇧",
-      shortDescription: "Prestigious universities with global recognition",
-      fullDescription: "The UK is home to world-renowned universities with centuries of academic excellence. Gain a qualification recognized globally and experience British culture.",
-      highlights: ["World-Class Universities", "Global Recognition", "Rich Heritage"],
-    },
-    {
-      name: "Japan",
-      flag: "🇯🇵",
-      shortDescription: "Cutting-edge technology and unique culture",
-      fullDescription: "Japan offers a unique blend of traditional culture and modern technology. Study at innovative universities while experiencing one of Asia's most advanced societies.",
-      highlights: ["Technology Hub", "Unique Culture", "High Quality of Life"],
-    },
-    {
-      name: "Cyprus",
-      flag: "🇨🇾",
-      shortDescription: "Mediterranean beauty with quality education",
-      fullDescription: "Cyprus combines Mediterranean charm with quality education. Enjoy beautiful weather, beaches, and excellent universities in a peaceful setting.",
-      highlights: ["Mediterranean Beauty", "Quality Education", "Affordable Living"],
-    },
-    {
-      name: "Russia",
-      flag: "🇷🇺",
-      shortDescription: "Affordable education with strong academic programs",
-      fullDescription: "Russia offers affordable education with strong programs in medicine, engineering, and sciences. Experience rich culture and history in major cities.",
-      highlights: ["Affordable Education", "Strong Programs", "Cultural Experience"],
-    },
-    {
-      name: "Denmark",
-      flag: "🇩🇰",
-      shortDescription: "Scandinavian excellence with innovative education",
-      fullDescription: "Denmark offers innovative education in a progressive society. Known for quality of life, sustainability focus, and excellent universities.",
-      highlights: ["Quality of Life", "Innovation Focus", "Sustainability"],
-    },
-  ];
+  const { content } = useSiteContent();
+  const countries = content.destinations.countries;
 
   return (
     <div className="bg-off-white">
@@ -84,10 +14,10 @@ export default function Destinations() {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-black mb-4 sm:mb-6">
-              Study <span className="text-golden">Destinations</span>
+              {content.destinations.heroTitle} <span className="text-golden">{content.destinations.heroHighlight}</span>
             </h1>
             <p className="text-sm sm:text-base md:text-lg text-gray leading-relaxed">
-              Explore 10 countries where Study Hub BD helps students achieve their dreams
+              {content.destinations.heroDescription}
             </p>
           </div>
         </div>
@@ -197,7 +127,7 @@ export default function Destinations() {
             Let our counselors help you find the perfect country and university for your goals.
           </p>
           <a
-            href="https://forms.gle/c32cDmiLdKGFvjxE6"
+            href={content.global.registerUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block px-6 sm:px-8 py-3 sm:py-4 bg-black text-white font-bold rounded-lg hover:bg-opacity-90 transition-all text-sm sm:text-base"

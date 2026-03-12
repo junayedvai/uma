@@ -1,6 +1,9 @@
 import { CheckCircle, Clock, Users, Award, BookOpen, Target } from "lucide-react";
+import { useSiteContent } from "@/contexts/SiteContentContext";
 
 export default function IELTS() {
+  const { content } = useSiteContent();
+
   return (
     <div className="bg-off-white">
       {/* Hero Section */}
@@ -13,16 +16,16 @@ export default function IELTS() {
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-block mb-4 sm:mb-6">
-              <span className="text-golden font-bold text-xs sm:text-sm bg-light-golden px-3 sm:px-4 py-2 rounded-full">Language Training</span>
+              <span className="text-golden font-bold text-xs sm:text-sm bg-light-golden px-3 sm:px-4 py-2 rounded-full">{content.ielts.heroBadge}</span>
             </div>
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-black mb-4 sm:mb-6 leading-tight">
-              Master <span className="text-golden">IELTS</span> with Expert Guidance
+              {content.ielts.heroTitle} <span className="text-golden">{content.ielts.heroHighlight}</span> with Expert Guidance
             </h1>
             <p className="text-sm sm:text-base md:text-lg text-gray leading-relaxed mb-6 sm:mb-8">
-              Comprehensive IELTS preparation designed to help you achieve your target score and unlock global opportunities.
+              {content.ielts.heroDescription}
             </p>
             <a
-              href="https://forms.gle/c32cDmiLdKGFvjxE6"
+              href={content.global.registerUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-golden to-dark-golden text-white font-bold rounded-lg hover:shadow-xl transition-all transform hover:scale-105 text-sm sm:text-base"
@@ -179,7 +182,7 @@ export default function IELTS() {
             Join our next batch and start your journey to success today.
           </p>
           <a
-            href="https://forms.gle/c32cDmiLdKGFvjxE6"
+            href={content.global.registerUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block px-6 sm:px-8 py-3 sm:py-4 bg-black text-white font-bold rounded-lg hover:bg-opacity-90 transition-all text-sm sm:text-base"

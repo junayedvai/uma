@@ -1,7 +1,10 @@
 import { CheckCircle, Users, Globe, Award } from "lucide-react";
 import { Link } from "wouter";
+import { useSiteContent } from "@/contexts/SiteContentContext";
 
 export default function About() {
+  const { content } = useSiteContent();
+
   const values = [
     {
       icon: CheckCircle,
@@ -32,10 +35,10 @@ export default function About() {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-black mb-4 sm:mb-6">
-              About <span className="text-golden">Study Hub BD</span>
+              {content.about.heroTitle} <span className="text-golden">{content.about.heroHighlight}</span>
             </h1>
             <p className="text-sm sm:text-base md:text-lg text-gray leading-relaxed">
-              We are a dedicated education consultancy committed to transforming dreams into reality through expert guidance, comprehensive support, and unwavering commitment to student success.
+              {content.about.heroDescription}
             </p>
           </div>
         </div>
@@ -147,7 +150,7 @@ export default function About() {
             Join Our Community of Successful Students
           </h2>
           <a
-            href="https://forms.gle/c32cDmiLdKGFvjxE6"
+            href={content.global.registerUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block px-6 sm:px-8 py-3 sm:py-4 bg-black text-white font-bold rounded-lg hover:bg-opacity-90 transition-all text-sm sm:text-base"

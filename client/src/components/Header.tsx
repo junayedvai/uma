@@ -1,20 +1,12 @@
 import { Link } from "wouter";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import { useSiteContent } from "@/contexts/SiteContentContext";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
-
-  const navItems = [
-    { label: "Home", href: "/" },
-    { label: "About", href: "/about" },
-    { label: "Services", href: "/services" },
-    { label: "IELTS", href: "/ielts" },
-    { label: "Japanese", href: "/japanese" },
-    { label: "Destinations", href: "/destinations" },
-    { label: "Success Stories", href: "/success-stories" },
-    { label: "Contact", href: "/contact" },
-  ];
+  const { content } = useSiteContent();
+  const navItems = content.header.navItems;
 
   return (
     <header className="sticky top-0 z-40 bg-white border-b-4 border-golden shadow-lg">
@@ -23,13 +15,13 @@ export default function Header() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 sm:gap-3">
             <img 
-              src="/images/logo.png" 
-              alt="Study Hub BD Logo" 
+              src={content.global.logoUrl}
+              alt={`${content.global.siteName} Logo`}
               className="h-12 sm:h-14 md:h-16 w-auto"
             />
             <div className="hidden sm:block">
-              <p className="font-bold text-sm sm:text-base md:text-lg text-black">Study Hub BD</p>
-              <p className="text-xs text-golden font-semibold">Your Dream, Our Mission</p>
+              <p className="font-bold text-sm sm:text-base md:text-lg text-black">{content.global.siteName}</p>
+              <p className="text-xs text-golden font-semibold">{content.global.tagline}</p>
             </div>
           </Link>
 
@@ -48,12 +40,12 @@ export default function Header() {
 
           {/* CTA Button */}
           <a
-            href="https://forms.gle/c32cDmiLdKGFvjxE6"
+            href={content.global.registerUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden md:inline-block px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-golden to-dark-golden text-white font-bold rounded-lg hover:shadow-lg transition-all transform hover:scale-105 text-xs sm:text-sm"
           >
-            Register Now
+            {content.header.ctaText}
           </a>
 
           {/* Mobile Menu Button */}
@@ -79,12 +71,12 @@ export default function Header() {
               </Link>
             ))}
             <a
-              href="https://forms.gle/c32cDmiLdKGFvjxE6"
+              href={content.global.registerUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="block mt-3 sm:mt-4 px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-golden to-dark-golden text-white font-bold rounded-lg text-center text-sm"
             >
-              Register Now
+              {content.header.ctaText}
             </a>
           </nav>
         )}

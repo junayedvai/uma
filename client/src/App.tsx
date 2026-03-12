@@ -15,6 +15,8 @@ import SuccessStories from "./pages/SuccessStories";
 import Contact from "./pages/Contact";
 import Destinations from "./pages/Destinations";
 import WhatsAppButton from "./components/WhatsAppButton";
+import Admin from "./pages/Admin";
+import { SiteContentProvider } from "./contexts/SiteContentContext";
 
 function Router() {
   return (
@@ -27,6 +29,7 @@ function Router() {
       <Route path={"/success-stories"} component={SuccessStories} />
       <Route path={"/destinations"} component={Destinations} />
       <Route path={"/contact"} component={Contact} />
+      <Route path={"/admin"} component={Admin} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
@@ -38,17 +41,19 @@ function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="light">
-        <TooltipProvider>
-          <Toaster />
-          <div className="min-h-screen flex flex-col bg-background">
-            <Header />
-            <main className="flex-1">
-              <Router />
-            </main>
-            <Footer />
-            <WhatsAppButton />
-          </div>
-        </TooltipProvider>
+        <SiteContentProvider>
+          <TooltipProvider>
+            <Toaster />
+            <div className="min-h-screen flex flex-col bg-background">
+              <Header />
+              <main className="flex-1">
+                <Router />
+              </main>
+              <Footer />
+              <WhatsAppButton />
+            </div>
+          </TooltipProvider>
+        </SiteContentProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );

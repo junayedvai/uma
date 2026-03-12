@@ -1,68 +1,10 @@
 import { CheckCircle, BookOpen, Globe, Users, Award, Zap, Heart, FileText } from "lucide-react";
+import { useSiteContent } from "@/contexts/SiteContentContext";
 
 export default function Services() {
-  const services = [
-    {
-      icon: BookOpen,
-      title: "Basic to IELTS",
-      description: "Foundation English course leading to IELTS preparation.",
-    },
-    {
-      icon: Globe,
-      title: "IELTS",
-      description: "Comprehensive IELTS training with mock tests and expert guidance.",
-    },
-    {
-      icon: Users,
-      title: "Spoken English",
-      description: "Improve your spoken English with interactive classes.",
-    },
-    {
-      icon: Award,
-      title: "Smart Kids English",
-      description: "Specialized English program for young learners.",
-    },
-    {
-      icon: FileText,
-      title: "MOI, SOP, Assistance",
-      description: "Professional help with Motivation Letter and Statement of Purpose.",
-    },
-    {
-      icon: Globe,
-      title: "Japanese Language",
-      description: "JLPT, N5, N4, and JFT A2 courses with certified instructors.",
-    },
-    {
-      icon: Zap,
-      title: "SSW, VISA, TITP",
-      description: "Specialized visa and work permit assistance programs.",
-    },
-    {
-      icon: Heart,
-      title: "International Job Visa",
-      description: "Guidance for securing international job opportunities.",
-    },
-    {
-      icon: Award,
-      title: "Scholarship Opportunities",
-      description: "Access to exclusive scholarship programs worldwide.",
-    },
-    {
-      icon: Users,
-      title: "Admission Processing",
-      description: "Complete university admission support and guidance.",
-    },
-    {
-      icon: Globe,
-      title: "Visa Guidance & Support",
-      description: "Expert visa application and documentation assistance.",
-    },
-    {
-      icon: Heart,
-      title: "Bank Support",
-      description: "Financial documentation and bank support services.",
-    },
-  ];
+  const { content } = useSiteContent();
+  const services = content.services.cards;
+  const serviceIcons = [BookOpen, Globe, Users, Award, FileText, Globe, Zap, Heart, Award, Users, Globe, Heart];
 
   return (
     <div className="bg-off-white">
@@ -71,10 +13,10 @@ export default function Services() {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-black mb-4 sm:mb-6">
-              Our <span className="text-golden">Services</span>
+              {content.services.heroTitle} <span className="text-golden">{content.services.heroHighlight}</span>
             </h1>
             <p className="text-sm sm:text-base md:text-lg text-gray leading-relaxed">
-              Comprehensive solutions for every step of your international education journey
+              {content.services.heroDescription}
             </p>
           </div>
         </div>
@@ -85,7 +27,7 @@ export default function Services() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
             {services.map((service, index) => {
-              const Icon = service.icon;
+              const Icon = serviceIcons[index] || BookOpen;
               return (
                 <div
                   key={index}
@@ -216,7 +158,7 @@ export default function Services() {
             Choose the service that fits your needs and begin your journey with us today.
           </p>
           <a
-            href="https://forms.gle/c32cDmiLdKGFvjxE6"
+            href={content.global.registerUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block px-6 sm:px-8 py-3 sm:py-4 bg-black text-white font-bold rounded-lg hover:bg-opacity-90 transition-all text-sm sm:text-base"

@@ -1,6 +1,9 @@
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
+import { useSiteContent } from "@/contexts/SiteContentContext";
 
 export default function Contact() {
+  const { content } = useSiteContent();
+
   return (
     <div className="bg-off-white">
       {/* Hero Section */}
@@ -8,10 +11,10 @@ export default function Contact() {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="text-5xl md:text-6xl font-bold text-black mb-6">
-              Get in <span className="text-golden">Touch</span>
+              {content.contact.heroTitle} <span className="text-golden">{content.contact.heroHighlight}</span>
             </h1>
             <p className="text-xl text-gray leading-relaxed">
-              Have questions? We're here to help! Contact us today and start your journey with Study Hub BD.
+              {content.contact.heroDescription}
             </p>
           </div>
         </div>
@@ -28,7 +31,7 @@ export default function Contact() {
               </div>
               <h3 className="text-xl font-bold text-black mb-2">Address</h3>
               <p className="text-gray text-sm">
-                GIIT Building, Mymensingh Road, Kumudini College Gate, Tangail
+                {content.contact.address}
               </p>
             </div>
 
@@ -39,8 +42,8 @@ export default function Contact() {
               </div>
               <h3 className="text-xl font-bold text-black mb-2">Phone</h3>
               <p className="text-gray text-sm">
-                01623-935872<br />
-                01613-160021
+                {content.contact.phones[0]}<br />
+                {content.contact.phones[1]}
               </p>
             </div>
 
@@ -51,8 +54,8 @@ export default function Contact() {
               </div>
               <h3 className="text-xl font-bold text-black mb-2">Email</h3>
               <p className="text-gray text-sm">
-                <a href="mailto:studyhubbd2023@gmail.com" className="hover:text-golden transition-colors">
-                  studyhubbd2023@gmail.com
+                <a href={`mailto:${content.contact.email}`} className="hover:text-golden transition-colors">
+                  {content.contact.email}
                 </a>
               </p>
             </div>
@@ -64,8 +67,8 @@ export default function Contact() {
               </div>
               <h3 className="text-xl font-bold text-black mb-2">Website</h3>
               <p className="text-gray text-sm">
-                <a href="https://studyhubbd.com" target="_blank" rel="noopener noreferrer" className="hover:text-golden transition-colors">
-                  studyhubbd.com
+                <a href={content.contact.website} target="_blank" rel="noopener noreferrer" className="hover:text-golden transition-colors">
+                  {content.contact.website.replace(/^https?:\/\//, "")}
                 </a>
               </p>
             </div>
@@ -142,7 +145,7 @@ export default function Contact() {
               </form>
 
               <p className="text-center text-gray text-sm mt-6">
-                Or register directly through our <a href="https://forms.gle/c32cDmiLdKGFvjxE6" target="_blank" rel="noopener noreferrer" className="text-golden hover:underline font-semibold">online form</a>
+                Or register directly through our <a href={content.global.registerUrl} target="_blank" rel="noopener noreferrer" className="text-golden hover:underline font-semibold">online form</a>
               </p>
             </div>
           </div>
@@ -158,7 +161,7 @@ export default function Contact() {
 
           <div className="rounded-xl overflow-hidden shadow-lg h-96 border-4 border-golden">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3631.8404123456!2d89.9!3d24.4!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDI0JzAwLjAiTiA4OcKwNTQnMDAuMCJF!5e0!3m2!1sen!2sbd!4v1234567890"
+              src={content.contact.mapEmbedUrl}
               width="100%"
               height="100%"
               style={{ border: 0 }}
@@ -170,10 +173,10 @@ export default function Contact() {
 
           <div className="mt-8 text-center">
             <p className="text-gray mb-4">
-              Located at GIIT Building, Mymensingh Road, Kumudini College Gate, Tangail
+              Located at {content.contact.address}
             </p>
             <a
-              href="https://maps.google.com/?q=GIIT+Building+Tangail"
+              href={content.contact.mapDirectionsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block px-8 py-3 bg-gradient-to-r from-golden to-dark-golden text-black font-semibold rounded-lg hover:shadow-lg transition-all"
@@ -194,7 +197,7 @@ export default function Contact() {
             Contact us today or register online to begin your transformation with Study Hub BD.
           </p>
           <a
-            href="https://forms.gle/c32cDmiLdKGFvjxE6"
+            href={content.global.registerUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block px-8 py-4 bg-black text-golden font-bold rounded-lg hover:bg-opacity-90 transition-all"
